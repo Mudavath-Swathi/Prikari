@@ -1,0 +1,177 @@
+/* ── Google Fonts — must be first ── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+@import "tailwindcss";
+
+/* ── CSS Variables ── */
+:root {
+  --cream:        #F5F0E8;
+  --cream-dark:   #EDE8DC;
+  --maroon:       #5C1A1A;
+  --maroon-mid:   #7A2020;
+  --maroon-light: #8B2E2E;
+  --maroon-bg:    #3D0F0F;
+  --gold:         #C9933A;
+  --gold-light:   #D4A855;
+  --gold-pale:    #E8C87A;
+  --text-dark:    #2C1810;
+  --text-mid:     #6B4A3A;
+  --text-light:   #9C7B6A;
+  --white:        #FFFFFF;
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--cream);
+  color: var(--text-dark);
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.15;
+}
+
+p, a, span, li, button, input { font-family: 'Cormorant Garamond', serif; }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--maroon); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--maroon-mid); }
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.9rem;
+  letter-spacing: 0.12em; cursor: pointer; transition: background 0.2s;
+  background-color: var(--maroon); color: var(--cream); border: none;
+}
+.btn-primary:hover { background-color: var(--maroon-mid); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.9rem;
+  letter-spacing: 0.12em; cursor: pointer; transition: all 0.2s;
+  background: transparent; color: var(--maroon); border: 1.5px solid var(--maroon);
+}
+.btn-outline:hover { background-color: var(--maroon); color: var(--cream); }
+
+/* ── Labels & Headings ── */
+.section-label {
+  font-family: 'Cormorant Garamond', serif; font-size: 0.7rem;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.section-heading {
+  font-family: 'Cormorant Garamond', serif; font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.75rem); color: var(--text-dark); line-height: 1.15;
+}
+.section-heading-light {
+  font-family: 'Cormorant Garamond', serif; font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.75rem); color: var(--cream); line-height: 1.15;
+}
+.body-text {
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  line-height: 1.75; color: var(--text-mid);
+}
+
+/* ── Nav link ── */
+.nav-link {
+  font-family: 'Cormorant Garamond', serif; font-size: 0.95rem;
+  letter-spacing: 0.04em; color: var(--text-dark); cursor: pointer;
+  padding-bottom: 2px; transition: color 0.15s; border-bottom: 1px solid transparent;
+}
+.nav-link:hover, .nav-link.active { color: var(--maroon); border-bottom-color: var(--gold); }
+
+/* ── Gold divider ── */
+.divider-gold { display: flex; align-items: center; gap: 0.75rem; }
+.divider-gold::before, .divider-gold::after {
+  content: ''; flex: 1; height: 1px; background-color: var(--gold); opacity: 0.5;
+}
+
+/* ── Link ── */
+.link-gold {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.9rem;
+  letter-spacing: 0.1em; color: var(--maroon);
+  border-bottom: 1px solid var(--gold); padding-bottom: 2px;
+  cursor: pointer; transition: color 0.15s;
+}
+.link-gold:hover { color: var(--gold); }
+
+/* ── Icon box ── */
+.icon-box {
+  display: flex; align-items: center; justify-content: center;
+  width: 3rem; height: 3rem; flex-shrink: 0; border: 1px solid var(--gold);
+}
+
+/* ── Card ── */
+.card { border: 1px solid rgba(92,26,26,0.12); background: rgba(255,255,255,0.5); transition: all 0.3s; }
+.card:hover { border-color: var(--gold); box-shadow: 0 8px 32px rgba(92,26,26,0.12); }
+
+/* ── Collection card ── */
+.collection-card { position: relative; overflow: hidden; cursor: pointer; aspect-ratio: 3/4; }
+.collection-card .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 55%);
+  transition: opacity 0.3s;
+}
+.collection-card:hover .overlay { opacity: 0.85; }
+
+/* ── Testimonial card ── */
+.testimonial-card {
+  padding: 2rem 1.75rem; border: 1px solid rgba(92,26,26,0.1);
+  background: rgba(255,255,255,0.5); transition: all 0.3s;
+}
+.testimonial-card.active { background: var(--white); border-color: var(--gold); box-shadow: 0 8px 32px rgba(92,26,26,0.12); }
+
+/* ── Quote card ── */
+.quote-card { background: var(--cream); border: 1px solid rgba(201,147,58,0.2); box-shadow: 0 8px 32px rgba(92,26,26,0.12); }
+
+/* ── Input ── */
+.input-field {
+  width: 100%; padding: 0.625rem 1rem;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.9rem;
+  outline: none; transition: border-color 0.15s;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(245,240,232,0.2); color: var(--cream);
+}
+.input-field::placeholder { color: rgba(245,240,232,0.45); }
+.input-field:focus { border-color: var(--gold); }
+
+/* ── Craft step ── */
+.craft-step { display: flex; flex-direction: column; align-items: center; text-align: center; flex: 1; position: relative; }
+.craft-step-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; position: relative; z-index: 1; margin-bottom: 0.75rem;
+  border: 1px solid var(--gold); background: rgba(201,147,58,0.1); color: var(--cream);
+}
+
+/* ── Hero arch ── */
+.arch { border-radius: 200px 200px 0 0; }
+
+/* ── Animations ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+
+.animate-fade-up  { animation: fadeUp  0.7s ease forwards; }
+.animate-fade-in  { animation: fadeIn  0.6s ease forwards; }
+.animate-float    { animation: floatY  4s ease-in-out infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
